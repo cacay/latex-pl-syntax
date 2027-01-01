@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        texlive: [2020, 2024, latest]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Compile example
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: example.tex
+          texlive_version: ${{ matrix.texlive }}
