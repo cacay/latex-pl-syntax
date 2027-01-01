@@ -101,7 +101,11 @@
   }%
 %
   \global\toggletrue{@pl@syntax@suppressNewRow}%
-  \[\begin{array}{@{}llcl@{}}\BODY\end{array}\]%
+  \[%
+  % Ignore blank lines inside cells. Works around a LaTeX bug:
+  % https://github.com/latex3/latex2e/issues/1864
+  \everymath\expandafter{\the\everymath\let\par\@empty}%
+  \begin{array}{@{}llcl@{}}\BODY\end{array}\]%
 }
 
 \newcommand{\@pl@syntax@grouped@alt}{%
